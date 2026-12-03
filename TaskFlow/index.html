@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Gestor de tareas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>TaskFlow</h1>
+        <p>Organiza tus tareas y mejora tu productividad</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Mis tareas</h2>
+
+            <form id="task-form">
+                <label for="task-input">Nueva tarea:</label>
+                <input type="text" id="task-input" placeholder="Escribe una tarea..." required>
+                <button type="submit">Añadir tarea</button>
+            </form>
+            <nav class="filters" aria-label="Filtrar tareas">
+                <button type="button" class="filter-btn active" data-filter="all">
+                    Todas
+                </button>
+
+                <button type="button" class="filter-btn" data-filter="pending">
+                    Pendientes
+                </button>
+
+                <button type="button" class="filter-btn" data-filter="completed">
+                    Completadas
+                </button>
+            </nav>
+
+            <div id="task-list">
+                <!-- Aquí aparecerán las tareas -->
+            </div>
+        </section>
+
+        <aside>
+            <h2>Estadísticas</h2>
+            <p>Total: <span id="total-tasks">0</span></p>
+            <p>Pendientes: <span id="pending-tasks">0</span></p>
+            <p>Completadas: <span id="completed-tasks">0</span></p>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

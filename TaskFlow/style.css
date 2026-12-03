@@ -1,0 +1,151 @@
+/* CONFIGURATION GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f5f9;
+    color: #263248;
+    min-height: 100vh;
+}
+
+/* CABECERA */
+header {
+    background-color: #263b80;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #dce3ff;
+}
+
+/* CONTENIDO PRINCIPAL */
+main {
+    display: flex;
+    gap: 25px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* SECCIÓN DE TAREAS */
+section {
+    flex: 3;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+section h2,
+aside h2 {
+    margin-bottom: 20px;
+}
+
+/* FORMULARIO */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+form label {
+    width: 100%;
+    font-weight: bold;
+}
+
+input {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px;
+    border: 1px solid #ccd3e0;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #526de5;
+    border-color: transparent;
+}
+
+/* BOTONES */
+button {
+    background: #405bd5;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #293fae;
+}
+
+/* PANEL DE ESTADÍSTICAS */
+aside {
+    flex: 1;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+aside p {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #f1f3fa;
+    border-radius: 7px;
+}
+
+/* RESPONSIVE PARA MÓVILES */
+@media (max-width: 700px) {
+    main {
+        flex-direction: column;
+        margin: 20px auto;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    form button {
+        width: 100%;
+    }
+}
+
+/* FILTROS */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: #e8ebf5;
+    color: #263248;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #405bd5;
+    color: white;
+}
