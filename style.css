@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+    --color-brand-dark: #263b80;
+    --color-brand-primary: #405bd5;
+    --color-brand-hover: #293fae;
+    --color-brand-focus: #526de5;
+    --color-brand-bg: #f3f5f9;
+    --color-brand-surface: #f1f3fa;
+    --color-brand-pill: #e8ebf5;
+    --color-brand-text: #263248;
+    --color-brand-subtitle: #dce3ff;
+    --color-brand-border: #ccd3e0;
+}
