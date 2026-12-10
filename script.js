@@ -122,23 +122,12 @@ function updateStatistics() {
 
 // 7. Mostrar las tareas al iniciar
 renderTasks();
-taskElement.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 bg-brand-surface rounded-[7px] border border-brand-border/50";
-
-taskText.className = task.completed
-    ? "line-through text-[#999] flex-1"
-    : "text-brand-text flex-1";
-
-// Botón completar
-completeButton.className = "bg-brand-primary hover:bg-brand-hover text-white py-2 px-3.5 rounded-[7px] cursor-pointer text-xs transition-colors";
-
-// Botón eliminar
-deleteButton.className = "bg-rose-600 hover:bg-rose-700 text-white py-2 px-3.5 rounded-[7px] cursor-pointer text-xs transition-colors";
 
 // SISTEMA DE FILTROS
 const filterButtons = document.querySelectorAll(".filter-btn");
 
-const activeClasses = ["bg-brand-primary", "text-white"];
-const inactiveClasses = ["bg-brand-pill", "text-brand-text", "hover:bg-brand-primary", "hover:text-white"];
+const activeClasses = ["bg-[#405bd5]", "text-white"];
+const inactiveClasses = ["bg-[#e8ebf5]", "text-[#263248]", "hover:bg-[#405bd5]", "hover:text-white"];
 
 filterButtons.forEach(button => {
     button.addEventListener("click", () => {
