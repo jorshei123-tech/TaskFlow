@@ -26,7 +26,7 @@ function saveTasks() {
 }
 
 // 4. Mostrar las tareas en pantalla
-function renderTasks() {
+/*function renderTasks() {
 
     taskList.innerHTML = "";
     let filteredTasks = tasks;
@@ -109,7 +109,117 @@ function renderTasks() {
     });
 
     updateStatistics();
+}*/
+
+//refactor funcion renderTasks
+
+// Clases CSS reutilizables
+const TASK_CLASSES =
+    "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-slate-50 border border-slate-200 rounded-lg hover:border-slate-300 transition";
+
+const BUTTON_BASE_CLASSES =
+    "px-3 py-1.5 text-xs font-medium rounded-md transition cursor-pointer";
+
+// Función principal: mostrar las tareas
+function renderTasks() {
+    taskList.innerHTML = "";
+
+    const query = normalizeText(searchQuery.trim());
+
+    // Filtrar tareas por estado y búsqueda
+    const filteredTasks = tasks.filter(task => {
+        const matchesFilter =
+            currentFilter === "all" ||
+            (currentFilter === "pending" && !task.completed) ||
+            (currentFilter === "completed" && task.completed);
+
+        const matchesSearch =
+            normalizeText(task.title).includes(query);
+
+        return matchesFilter && matchesSearch;
+    });
+
+    // Comprobar si existen tareas
+    if (filteredTasks.length === 0) {
+        showEmptyMessage(query);
+    } else {
+        filteredTasks.forEach(task => {
+            taskList.appendChild(createTaskElement(task));
+        });
+    }
+
+    updateStatistics();
 }
+
+// Crear una tarjeta de tarea
+function createTaskElement(task) {
+    const taskElement = document.createElement("div");
+    taskElement.className = TASK_CLASSES;
+
+    // Texto de la tarea
+    const taskText = document.createElement("span");
+    taskText.textContent = task.title;
+    taskText.className = task.completed
+        ? "line-through text-slate-400 font-medium break-words"
+        : "text-slate-800 font-medium break-words";
+
+    // Contenedor de botones
+    const actionsContainer = document.createElement("div");
+    actionsContainer.className = "flex items-center gap-2 shrink-0";
+
+    // Botón completar / deshacer
+    const completeButton = document.createElement("button");
+    completeButton.textContent = task.completed
+        ? "Deshacer"
+        : "Completar";
+
+    completeButton.className = task.completed
+        ? `${BUTTON_BASE_CLASSES} bg-amber-100 text-amber-700 hover:bg-amber-200`
+        : `${BUTTON_BASE_CLASSES} bg-emerald-100 text-emerald-700 hover:bg-emerald-200`;
+
+    completeButton.addEventListener("click", () => {
+        task.completed = !task.completed;
+        saveTasks();
+        renderTasks();
+    });
+
+    // Botón eliminar
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Eliminar";
+
+    deleteButton.className =
+        `${BUTTON_BASE_CLASSES} bg-rose-100 text-rose-700 hover:bg-rose-200`;
+
+    deleteButton.addEventListener("click", () => {
+        tasks = tasks.filter(t => t.id !== task.id);
+        saveTasks();
+        renderTasks();
+    });
+
+    // Montar la tarjeta
+    actionsContainer.appendChild(completeButton);
+    actionsContainer.appendChild(deleteButton);
+
+    taskElement.appendChild(taskText);
+    taskElement.appendChild(actionsContainer);
+
+    return taskElement;
+}
+
+// Mostrar mensaje cuando no hay tareas
+function showEmptyMessage(query) {
+    const emptyMessage = document.createElement("p");
+
+    emptyMessage.className =
+        "p-4 text-center text-slate-500 bg-slate-50 border border-dashed border-slate-200 rounded-lg";
+
+    emptyMessage.textContent = query
+        ? "No hay tareas que coincidan con la búsqueda."
+        : "No hay tareas en esta vista.";
+
+    taskList.appendChild(emptyMessage);
+}
+
 
 // 5. Añadir una nueva tarea
 taskForm.addEventListener("submit", function (event) {
