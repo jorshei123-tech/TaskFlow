@@ -1,5 +1,6 @@
 const taskForm = document.getElementById("task-form");
 const taskInput = document.getElementById("task-input");
+const searchInput = document.getElementById("search-input");
 const taskList = document.getElementById("task-list");
 
 const totalTasks = document.getElementById("total-tasks");
@@ -7,6 +8,14 @@ const pendingTasks = document.getElementById("pending-tasks");
 const completedTasks = document.getElementById("completed-tasks");
 
 let currentFilter = "all";
+let searchQuery = "";
+
+function normalizeText(value) {
+    return value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+}
 
 // 2. Cargamos las tareas guardadas
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
@@ -28,6 +37,25 @@ function renderTasks() {
 
     if (currentFilter === "completed") {
         filteredTasks = tasks.filter(task => task.completed);
+    }
+
+    const query = normalizeText(searchQuery.trim());
+
+    if (query) {
+        filteredTasks = filteredTasks.filter(task =>
+            normalizeText(task.title).includes(query)
+        );
+    }
+
+    if (filteredTasks.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "p-4 text-center text-slate-500 bg-slate-50 border border-dashed border-slate-200 rounded-lg";
+        emptyMessage.textContent = query
+            ? "No hay tareas que coincidan con la búsqueda."
+            : "No hay tareas en esta vista.";
+        taskList.appendChild(emptyMessage);
+        updateStatistics();
+        return;
     }
 
     filteredTasks.forEach(task => {
@@ -106,6 +134,11 @@ taskForm.addEventListener("submit", function (event) {
     renderTasks();
 
     taskInput.value = "";
+});
+
+searchInput.addEventListener("input", () => {
+    searchQuery = searchInput.value;
+    renderTasks();
 });
 
 // 6. Actualizar estadísticas
